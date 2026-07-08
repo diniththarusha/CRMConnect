@@ -1,0 +1,65 @@
+@model List<TaskItem>
+@{
+    ViewData["Title"] = "Tasks";
+    string Label(string status) => status switch { "InProgress" => "In Progress", _ => status };
+}
+
+<div class="page-header">
+    <h1>Tasks</h1>
+    <a class="btn-primary" asp-controller="Tasks" asp-action="Form">+ New Task</a>
+</div>
+
+<div class="filter-tabs">
+    <a asp-controller="Tasks" asp-action="Index" class="@(ViewBag.StatusFilter == null ? "active" : "")">All</a>
+    <a asp-controller="Tasks" asp-action="Index" asp-route-status="Pending" class="@(ViewBag.StatusFilter == "Pending" ? "active" : "")">Pending</a>
+    <a asp-controller="Tasks" asp-action="Index" asp-route-status="InProgress" class="@(ViewBag.StatusFilter == "InProgress" ? "active" : "")">In Progress</a>
+    <a asp-controller="Tasks" asp-action="Index" asp-route-status="Done" class="@(ViewBag.StatusFilter == "Done" ? "active" : "")">Done</a>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Customer</th>
+            <th>Assigned To</th>
+            <th>Due</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var task in Model)
+        {
+            <tr>
+                <td>@task.Title</td>
+                <td>@(task.CustomerName ?? "—")</td>
+                <td>@task.AssignedToName</td>
+                <td>
+                    <span class="figure">@task.DueDate.ToString("dd MMM yyyy")</span>
+                    @if (task.Status != "Done" && task.DueDate.Date < DateTime.Today)
+                    {
+                        <span class="badge priority-high inline-tag">Overdue</span>
+                    }
+                </td>
+                <td><span class="badge priority-@task.Priority.ToLower()">@task.Priority</span></td>
+                <td>
+                    <form asp-controller="Tasks" asp-action="CycleStatus" asp-route-id="@task.TaskId" method="post" style="display:inline">
+                        <button type="submit" class="badge-button status-@task.Status.ToLower()">@Label(task.Status)</button>
+                    </form>
+                </td>
+                <td class="row-actions">
+                    <a asp-controller="Tasks" asp-action="Form" asp-route-id="@task.TaskId">Edit</a>
+                    <form asp-controller="Tasks" asp-action="Delete" asp-route-id="@task.TaskId" method="post" style="display:inline" onsubmit="return confirm('Delete this task?');">
+                        <button type="submit" class="link-button danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="7" class="muted">No tasks found.</td></tr>
+        }
+    </tbody>
+</table>
+<p class="hint">Click a status badge to cycle Pending → In Progress → Done.</p>

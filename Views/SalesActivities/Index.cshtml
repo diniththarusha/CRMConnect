@@ -1,0 +1,51 @@
+@model List<SalesActivity>
+@{
+    ViewData["Title"] = "Sales Tracking";
+}
+
+<div class="page-header">
+    <h1>Sales Tracking</h1>
+    <a class="btn-primary" asp-controller="SalesActivities" asp-action="Form">+ Log Activity</a>
+</div>
+
+<div class="filter-tabs">
+    <a asp-controller="SalesActivities" asp-action="Index" class="@(ViewBag.StageFilter == null ? "active" : "")">All</a>
+    <a asp-controller="SalesActivities" asp-action="Index" asp-route-stage="Lead" class="@(ViewBag.StageFilter == "Lead" ? "active" : "")">Lead</a>
+    <a asp-controller="SalesActivities" asp-action="Index" asp-route-stage="Negotiation" class="@(ViewBag.StageFilter == "Negotiation" ? "active" : "")">Negotiation</a>
+    <a asp-controller="SalesActivities" asp-action="Index" asp-route-stage="Closed" class="@(ViewBag.StageFilter == "Closed" ? "active" : "")">Closed</a>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Stage</th>
+            <th>Value</th>
+            <th>Rep</th>
+            <th>Date</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var activity in Model)
+        {
+            <tr>
+                <td>@activity.CustomerName</td>
+                <td><span class="badge stage-@activity.Stage.ToLower()">@activity.Stage</span></td>
+                <td><span class="figure">@(activity.ActivityValue.HasValue ? "Rs. " + activity.ActivityValue.Value.ToString("N2") : "—")</span></td>
+                <td>@activity.RepName</td>
+                <td>@activity.ActivityDate.ToString("dd MMM yyyy")</td>
+                <td class="row-actions">
+                    <a asp-controller="SalesActivities" asp-action="Form" asp-route-id="@activity.ActivityId">Edit</a>
+                    <form asp-controller="SalesActivities" asp-action="Delete" asp-route-id="@activity.ActivityId" method="post" style="display:inline" onsubmit="return confirm('Delete this activity?');">
+                        <button type="submit" class="link-button danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="6" class="muted">No sales activities found.</td></tr>
+        }
+    </tbody>
+</table>

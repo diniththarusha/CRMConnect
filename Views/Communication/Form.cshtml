@@ -1,0 +1,46 @@
+@model CommunicationLog
+@{
+    ViewData["Title"] = "Log Communication";
+}
+
+<h1>Log Communication</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert error">@ViewBag.Error</div>
+}
+
+<form asp-controller="Communication" asp-action="Form" method="post" class="form-card">
+    <label>Customer *</label>
+    <select asp-for="CustomerId">
+        <option value="">-- Select customer --</option>
+        @foreach (var c in (List<Customer>)ViewBag.Customers)
+        {
+            <option value="@c.CustomerId">@c.Name (@c.Company)</option>
+        }
+    </select>
+
+    <label>Rep *</label>
+    <select asp-for="RepId">
+        <option value="">-- Select rep --</option>
+        @foreach (var u in (List<User>)ViewBag.Reps)
+        {
+            <option value="@u.UserId">@u.Name</option>
+        }
+    </select>
+
+    <label>Type *</label>
+    <select asp-for="LogType">
+        <option value="Call">Call</option>
+        <option value="Email">Email</option>
+        <option value="Meeting">Meeting</option>
+    </select>
+
+    <label>Summary *</label>
+    <input asp-for="Summary" required placeholder="What was discussed..." />
+
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">Save</button>
+        <a asp-controller="Communication" asp-action="Index" class="btn-secondary">Cancel</a>
+    </div>
+</form>

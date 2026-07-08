@@ -1,0 +1,67 @@
+@using CRMConnect.Models
+@{
+    ViewData["Title"] = "Dashboard";
+    var recentActivities = (List<SalesActivity>)ViewBag.RecentActivities;
+    var upcomingTasks = (List<TaskItem>)ViewBag.UpcomingTasks;
+}
+
+<h1>Dashboard</h1>
+<p class="muted">Quick overview of your CRM data.</p>
+
+@{ int notifCount = ViewBag.NotificationCount ?? 0; }
+@if (notifCount > 0)
+{
+    <div class="alert error">
+        You have <strong>@notifCount</strong> task@(notifCount == 1 ? "" : "s") due today or overdue.
+        <a asp-controller="Tasks" asp-action="Index">View tasks &rarr;</a>
+    </div>
+}
+
+<div class="stat-row">
+    <div class="stat-card">
+        <div class="stat-value">@ViewBag.CustomerCount</div>
+        <div class="stat-label">Customers</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">@ViewBag.OpenTaskCount</div>
+        <div class="stat-label">Open Tasks</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">@ViewBag.ActiveDealCount</div>
+        <div class="stat-label">Active Deals</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Upcoming Tasks</h3>
+    @if (upcomingTasks.Any())
+    {
+        <ul class="timeline">
+            @foreach (var t in upcomingTasks)
+            {
+                <li>@t.Title — due @t.DueDate.ToString("dd MMM yyyy") (@t.AssignedToName)</li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="muted">No open tasks. <a asp-controller="Tasks" asp-action="Form">Create one</a>.</p>
+    }
+</div>
+
+<div class="card">
+    <h3>Recent Sales Activity</h3>
+    @if (recentActivities.Any())
+    {
+        <ul class="timeline">
+            @foreach (var a in recentActivities)
+            {
+                <li><span class="badge stage-@a.Stage.ToLower()">@a.Stage</span> @a.CustomerName — @a.ActivityDate.ToString("dd MMM yyyy")</li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="muted">No sales activity logged yet.</p>
+    }
+</div>

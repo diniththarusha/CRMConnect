@@ -1,0 +1,44 @@
+@model Customer
+@{
+    ViewData["Title"] = Model.CustomerId == 0 ? "Add Customer" : "Edit Customer";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert error">@ViewBag.Error</div>
+}
+
+<form asp-controller="Customers" asp-action="Form" method="post" class="form-card">
+    <input type="hidden" asp-for="CustomerId" />
+
+    <label>Name *</label>
+    <input asp-for="Name" required />
+
+    <label>Email</label>
+    <input asp-for="Email" type="email" />
+
+    <label>Phone</label>
+    <input asp-for="Phone" />
+
+    <label>Company</label>
+    <input asp-for="Company" />
+
+    <label>Address</label>
+    <input asp-for="Address" />
+
+    <label>Assigned Rep</label>
+    <select asp-for="AssignedRepId">
+        <option value="">-- Unassigned --</option>
+        @foreach (var rep in (List<User>)ViewBag.Reps)
+        {
+            <option value="@rep.UserId">@rep.Name</option>
+        }
+    </select>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">Save</button>
+        <a asp-controller="Customers" asp-action="Index" class="btn-secondary">Cancel</a>
+    </div>
+</form>

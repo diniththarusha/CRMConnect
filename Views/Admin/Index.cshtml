@@ -1,0 +1,38 @@
+@model List<User>
+@{
+    ViewData["Title"] = "Admin — Users";
+}
+
+<div class="page-header">
+    <h1>User Management</h1>
+    <a class="btn-primary" asp-controller="Admin" asp-action="Form">+ Add User</a>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Created</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Name</td>
+                <td>@user.Email</td>
+                <td><span class="badge role-@user.Role.ToLower()">@user.Role</span></td>
+                <td>@user.CreatedDate.ToString("dd MMM yyyy")</td>
+                <td class="row-actions">
+                    <a asp-controller="Admin" asp-action="Form" asp-route-id="@user.UserId">Edit</a>
+                    <form asp-controller="Admin" asp-action="Delete" asp-route-id="@user.UserId" method="post" style="display:inline" onsubmit="return confirm('Delete this user?');">
+                        <button type="submit" class="link-button danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

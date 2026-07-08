@@ -1,0 +1,48 @@
+@model List<Customer>
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<div class="page-header">
+    <h1>Customers</h1>
+    <a class="btn-primary" asp-controller="Customers" asp-action="Form">+ Add Customer</a>
+</div>
+
+<form method="get" asp-controller="Customers" asp-action="Index" class="search-bar">
+    <input type="text" name="search" placeholder="Search by name or company..." value="@ViewBag.Search" />
+    <button type="submit" class="btn-secondary">Search</button>
+</form>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Company</th>
+            <th>Phone</th>
+            <th>Assigned Rep</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var customer in Model)
+        {
+            <tr>
+                <td>@customer.Name</td>
+                <td>@customer.Company</td>
+                <td><span class="figure">@customer.Phone</span></td>
+                <td>@(customer.AssignedRepName ?? "Unassigned")</td>
+                <td class="row-actions">
+                    <a asp-controller="Customers" asp-action="Details" asp-route-id="@customer.CustomerId">View</a>
+                    <a asp-controller="Customers" asp-action="Form" asp-route-id="@customer.CustomerId">Edit</a>
+                    <form asp-controller="Customers" asp-action="Delete" asp-route-id="@customer.CustomerId" method="post" style="display:inline" onsubmit="return confirm('Delete this customer?');">
+                        <button type="submit" class="link-button danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="5" class="muted">No customers found.</td></tr>
+        }
+    </tbody>
+</table>

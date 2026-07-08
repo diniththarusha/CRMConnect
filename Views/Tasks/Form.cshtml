@@ -1,0 +1,54 @@
+@model TaskItem
+@{
+    ViewData["Title"] = Model.TaskId == 0 ? "New Task" : "Edit Task";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert error">@ViewBag.Error</div>
+}
+
+<form asp-controller="Tasks" asp-action="Form" method="post" class="form-card">
+    <input type="hidden" asp-for="TaskId" />
+
+    <label>Title *</label>
+    <input asp-for="Title" required />
+
+    <label>Description</label>
+    <input asp-for="Description" />
+
+    <label>Customer (optional)</label>
+    <select asp-for="CustomerId">
+        <option value="">-- None --</option>
+        @foreach (var c in (List<Customer>)ViewBag.Customers)
+        {
+            <option value="@c.CustomerId">@c.Name (@c.Company)</option>
+        }
+    </select>
+
+    <label>Assign To *</label>
+    <select asp-for="AssignedTo">
+        <option value="">-- Select rep --</option>
+        @foreach (var u in (List<User>)ViewBag.Reps)
+        {
+            <option value="@u.UserId">@u.Name</option>
+        }
+    </select>
+
+    <label>Due Date *</label>
+    <input asp-for="DueDate" type="date" />
+
+    <label>Priority *</label>
+    <select asp-for="Priority">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+    </select>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">Save</button>
+        <a asp-controller="Tasks" asp-action="Index" class="btn-secondary">Cancel</a>
+    </div>
+</form>
