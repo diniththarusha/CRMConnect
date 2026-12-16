@@ -1,5 +1,10 @@
 # CRMConnect
 
+![ASP.NET Core](https://img.shields.io/badge/Backend-ASP.NET%20Core-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![Oracle](https://img.shields.io/badge/Database-Oracle-F80000?style=flat-square&logo=oracle&logoColor=white) ![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+
+A customer relationship management application built with ASP.NET Core MVC and Oracle Database. It includes customer profiles, sales activity tracking, task management, communication history, and an administrator area.
+
+
 ASP.NET Core MVC + Oracle Database CRM. **All 5 modules complete**: Customer Profiles, Sales Tracking, Task Management, Communication Log, and Admin Panel.
 
 ## Prerequisites
